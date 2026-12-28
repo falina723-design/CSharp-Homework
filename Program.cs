@@ -55,6 +55,7 @@ class Program
                 Console.WriteLine("2.2  Чётные числа в массиве из 10 элементов");
                 Console.WriteLine("2.3  Разность максимума и минимума");
                 Console.WriteLine("2.4  Массив цифр числа от 1 до 100 000 (*)");
+                Console.WriteLine("3.1  Чётные числа среди случайных трёхзначных");
                 Console.WriteLine("0 — Выход");
                 switch (Read("Номер задачи (например, 1.2):"))
                 {
@@ -71,6 +72,7 @@ class Program
                     case "2.2": EvenInTen(); break;
                     case "2.3": Difference(); break;
                     case "2.4": DigitArray(); break;
+                    case "3.1": ThreeDigits(); break;
                     default: Console.WriteLine("Такой задачи нет."); break;
                 }
             }
@@ -209,5 +211,14 @@ class Program
             n /= 10;
         }
         PrintArray(digits);
+    }
+
+    // Домашнее задание 3. Методы
+    static void ThreeDigits()
+    {
+        int size = ReadInt("Длина массива:", 1, 1000000);
+        int[] numbers = RandomArray(size, 100, 999);
+        PrintArray(numbers);
+        Console.WriteLine("Чётных чисел: " + CountEven(numbers));
     }
 }
