@@ -56,6 +56,8 @@ class Program
                 Console.WriteLine("2.3  Разность максимума и минимума");
                 Console.WriteLine("2.4  Массив цифр числа от 1 до 100 000 (*)");
                 Console.WriteLine("3.1  Чётные числа среди случайных трёхзначных");
+                Console.WriteLine("4.1  Ввод до q или чётной суммы цифр");
+                Console.WriteLine("4.3  Разворот массива");
                 Console.WriteLine("0 — Выход");
                 switch (Read("Номер задачи (например, 1.2):"))
                 {
@@ -73,6 +75,8 @@ class Program
                     case "2.3": Difference(); break;
                     case "2.4": DigitArray(); break;
                     case "3.1": ThreeDigits(); break;
+                    case "4.1": UntilEvenSum(); break;
+                    case "4.3": Reverse(); break;
                     default: Console.WriteLine("Такой задачи нет."); break;
                 }
             }
@@ -220,5 +224,40 @@ class Program
         int[] numbers = RandomArray(size, 100, 999);
         PrintArray(numbers);
         Console.WriteLine("Чётных чисел: " + CountEven(numbers));
+    }
+
+    // Дополнительные задачи из практики 4. Задача 2 совпадает с 3.1.
+    static void UntilEvenSum()
+    {
+        while (true)
+        {
+            string input = Read("Введите целое число или q:");
+            if (input == "q") return;
+            int n;
+            if (!int.TryParse(input, out n)) continue;
+            int sum = 0;
+            while (n != 0)
+            {
+                sum += Math.Abs(n % 10);
+                n /= 10;
+            }
+            Console.WriteLine("Сумма цифр: " + sum);
+            if (sum % 2 == 0) return;
+        }
+    }
+
+    static void Reverse()
+    {
+        int size = ReadInt("Длина массива:", 1, 1000000);
+        int[] numbers = RandomArray(size, 1, 99);
+        PrintArray(numbers);
+        for (int i = 0; i < size / 2; i++)
+        {
+            int j = size - 1 - i;
+            int temp = numbers[i];
+            numbers[i] = numbers[j];
+            numbers[j] = temp;
+        }
+        PrintArray(numbers);
     }
 }
