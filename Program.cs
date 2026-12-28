@@ -51,6 +51,10 @@ class Program
                 Console.WriteLine("1.6  Координатная четверть");
                 Console.WriteLine("1.7  Наибольшая цифра двузначного числа");
                 Console.WriteLine("1.8  Цифры через запятую");
+                Console.WriteLine("2.1  Числа в отрезке [20, 90]");
+                Console.WriteLine("2.2  Чётные числа в массиве из 10 элементов");
+                Console.WriteLine("2.3  Разность максимума и минимума");
+                Console.WriteLine("2.4  Массив цифр числа от 1 до 100 000 (*)");
                 Console.WriteLine("0 — Выход");
                 switch (Read("Номер задачи (например, 1.2):"))
                 {
@@ -63,6 +67,10 @@ class Program
                     case "1.6": Quadrant(); break;
                     case "1.7": LargestDigit(); break;
                     case "1.8": PrintDigits(); break;
+                    case "2.1": CountRange(); break;
+                    case "2.2": EvenInTen(); break;
+                    case "2.3": Difference(); break;
+                    case "2.4": DigitArray(); break;
                     default: Console.WriteLine("Такой задачи нет."); break;
                 }
             }
@@ -136,5 +144,70 @@ class Program
     {
         int n = ReadInt("Натуральное число:", 1);
         Console.WriteLine(string.Join(", ", n.ToString().ToCharArray()));
+    }
+
+    // Домашнее задание 2. Массивы
+    static int[] RandomArray(int size, int min, int max)
+    {
+        int[] numbers = new int[size];
+        for (int i = 0; i < size; i++)
+            numbers[i] = random.Next(min, max + 1);
+        return numbers;
+    }
+
+    static void PrintArray<T>(T[] numbers)
+    {
+        Console.WriteLine("[" + string.Join(" ", numbers) + "]");
+    }
+
+    static void CountRange()
+    {
+        int[] numbers = RandomArray(10, 1, 100);
+        PrintArray(numbers);
+        int count = 0;
+        foreach (int n in numbers)
+            if (n >= 20 && n <= 90) count++;
+        Console.WriteLine("В отрезке [20, 90]: " + count);
+    }
+
+    static int CountEven(int[] numbers)
+    {
+        int count = 0;
+        foreach (int n in numbers)
+            if (n % 2 == 0) count++;
+        return count;
+    }
+
+    static void EvenInTen()
+    {
+        int[] numbers = RandomArray(10, -50, 50);
+        PrintArray(numbers);
+        Console.WriteLine("Чётных чисел: " + CountEven(numbers));
+    }
+
+    static void Difference()
+    {
+        decimal[] numbers = { 3.25m, -2.5m, 8.75m, 0.1m, 4.6m };
+        PrintArray(numbers);
+        decimal min = numbers[0], max = numbers[0];
+        foreach (decimal n in numbers)
+        {
+            if (n < min) min = n;
+            if (n > max) max = n;
+        }
+        Console.WriteLine("Максимум: {0}, минимум: {1}, разность: {2}", max, min, max - min);
+    }
+
+    static void DigitArray()
+    {
+        int n = ReadInt("Введите число от 1 до 100 000:", 1, 100000);
+        int[] digits = new int[n.ToString().Length];
+        // Остаток от деления даёт последнюю цифру, поэтому начинаем справа.
+        for (int i = digits.Length - 1; i >= 0; i--)
+        {
+            digits[i] = n % 10;
+            n /= 10;
+        }
+        PrintArray(digits);
     }
 }
